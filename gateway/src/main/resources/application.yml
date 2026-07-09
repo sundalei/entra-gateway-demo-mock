@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: backend
+          uri: http://127.0.0.1:9090
+          predicates:
+            - Path=/**
+
+  security:
+    oauth2:
+      client:
+        registration:
+          entra:
+            # Static demo credentials — these match the RegisteredClient in mock-idp.
+            # No secrets, no company config: safe to share and run anywhere.
+            client-id: demo-gateway
+            client-secret: demo-secret
+            scope: openid, profile, email
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/entra"
+            provider: entra
+        provider:
+          entra:
+            # The local mock provider instead of login.microsoftonline.com.
+            issuer-uri: http://localhost:9000
+
+logging:
+  level:
+    "[org.springframework.security]": INFO
+    "[org.springframework.cloud.gateway]": INFO

@@ -1,0 +1,10 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: mock-idp
+
+logging:
+  level:
+    org.springframework.security: INFO

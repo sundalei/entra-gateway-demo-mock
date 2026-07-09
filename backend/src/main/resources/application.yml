@@ -1,0 +1,9 @@
+server:
+  port: 9090
+  # Bind to loopback only so nothing outside this machine can hit it directly
+  # and forge identity headers.
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: backend
